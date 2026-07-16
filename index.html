@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial ❤️</title>
+    <style>
+        /* --- VARIABLES Y CONFIGURACIÓN GENERAL --- */
+        :root {
+            --bg-purple: #5d5bf6;
+            --card-creme: #fbfbeb;
+            --btn-purple: #7b2cbf;
+            --btn-disabled: #c3b4df;
+            --border-color: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-purple);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .card {
+            background-color: var(--card-creme);
+            border: 4px solid var(--border-color);
+            border-radius: 24px;
+            padding: 25px;
+            width: 360px;
+            min-height: 470px;
+            text-align: center;
+            box-shadow: 8px 8px 0px var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- PANTALLAS --- */
+        .step-screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .step-screen.active {
+            display: flex;
+        }
+
+        /* --- DECORACIONES (Gatitos y perritos) --- */
+        .pet-sticker {
+            position: absolute;
+            width: 85px;
+            height: auto;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #step-1 .cat-left { 
+            top: -45px; 
+            left: -15px; 
+            transform: rotate(-10deg); 
+        }
+        #step-1 .cat-right { 
+            bottom: -30px; 
+            right: -20px; 
+        }
+        
+        #step-2 .cat-top { 
+            top: -60px; 
+            left: calc(50% - 42px); 
+        }
+        
+        #step-3 .dog-right { 
+            top: -45px; 
+            right: -25px; 
+        }
+        
+        #step-4 .cat-top-right { 
+            top: -45px; 
+            right: -15px; 
+        }
+        #step-4 .cat-bottom-left { 
+            bottom: -20px; 
+            left: -25px; 
+        }
+        
+        #step-5 .dog-top-left { 
+            top: -50px; 
+            left: -25px; 
+        }
+        #step-5 .dog-bottom-right { 
+            bottom: -30px; 
+            right: -25px; 
+        }
+
+        /* --- ESTILOS DE TEXTO --- */
+        .badge {
+            background-color: #f7df1e;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 2px 2px 0px var(--border-color);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 21px;
+            color: var(--border-color);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* --- BOTONES --- */
+        .btn {
+            background-color: var(--btn-purple);
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 20px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--border-color);
+            transition: all 0.1s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .btn:disabled {
+            background-color: var(--btn-disabled);
+            cursor: not-allowed;
+            box-shadow: 2px 2px 0px var(--border-color);
+            transform: translate(2px, 2px);
+        }
+
+        #btn-no {
+            background-color: #fff;
+            color: #000;
+            width: auto;
+            position: absolute;
+            bottom: 60px;
+            left: 50px;
+        }
+
+        #btn-si-p1 {
+            width: auto;
+            position: absolute;
+            bottom: 60px;
+            right: 50px;
+        }
+
+        /* --- FORMULARIOS --- */
+        .input-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 3px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            background-color: #fff;
+            box-shadow: 3px 3px 0px var(--border-color);
+            outline: none;
+        }
+
+        /* --- REJILLA DE COMIDA --- */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .food-item {
+            background-color: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 5px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.1s ease;
+        }
+
+        .food-item.selected {
+            background-color: #9d4edd;
+            color: #fff;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* --- DISEÑO DE CONFIRMACIÓN --- */
+        .time-display {
+            font-size: 26px;
+            font-weight: bold;
+            color: #480ca8;
+            margin: 5px 0;
+        }
+
+        .car-animation-box {
+            width: 100%;
+            height: 100px;
+            background-color: #b5e2fa;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        .sun {
+            width: 20px;
+            height: 20px;
+            background-color: #f7df1e;
+            border: 2px solid #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .road {
+            width: 100%;
+            height: 20px;
+            background-color: #333;
+            border-top: 3px solid var(--border-color);
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .road-lines {
+            width: 200%;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #fff, #fff 10px, transparent 10px, transparent 20px);
+            animation: moveRoad 1.5s linear infinite;
+        }
+
+        .car {
+            font-size: 30px;
+            position: absolute;
+            bottom: 12px;
+            left: 30px;
+            animation: bounceCar 0.3s ease-in-out infinite alternate;
+        }
+
+        @keyframes moveRoad {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50px); }
+        }
+
+        @keyframes bounceCar {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-3px); }
+        }
+
+        .details-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .summary-tag {
+            background-color: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 2px 2px 0px var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .footer-text {
+            background-color: #000;
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- PANTALLA 1 -->
+        <div class="step-screen active" id="step-1">
+            <img class="pet-sticker cat-left" src="https://media.tenor.com/7b7X8gBMv7IAAAAi/sad-crying.gif" alt="Crying cat">
+            <img class="pet-sticker cat-right" src="https://media.tenor.com/S-Kco_RIsg8AAAAi/happy-cat-happy-happy-cat.gif" alt="Happy cat">
+            
+            <div class="badge">PREGUNTA SERIA</div>
+            <h1>¿Irías a una cita conmigo?</h1>
+            <p class="subtitle">Sí o no</p>
+            
+            <div style="height: 120px; width: 100%;">
+                <button class="btn" id="btn-si-p1" onclick="nextStep(2)">Sí</button>
+                <button class="btn" id="btn-no" onmouseover="escaparBotonNo()">No</button>
+            </div>
+            
+            <div class="footer-text">es una situación de sí o sí xd</div>
+        </div>
+
+        <!-- PANTALLA 2 -->
+        <div class="step-screen" id="step-2">
+            <img class="pet-sticker cat-top" src="https://media.tenor.com/970Pcx7fN28AAAAi/cat-cats.gif" alt="Waiting cat">
+            
+            <div class="badge">MOMENTO EMOTIVO</div>
+            <h1 style="margin-top: 30px;">espera... ¿dijiste que sí? 🥺</h1>
+            <p class="subtitle">no me lo creo, mira este gatito</p>
+            
+            <button class="btn" onclick="nextStep(3)">sí, dije que sí ➔</button>
+        </div>
+
+        <!-- PANTALLA 3 -->
+        <div class="step-screen" id="step-3">
+            <img class="pet-sticker dog-right" src="https://media.tenor.com/83p1XbO3uXUAAAAi/perro-aesthetic.gif" alt="Dog in hoodie">
+            
+            <div class="badge">PASO 2</div>
+            <h1>¿Cuándo estás libre?</h1>
+            <p class="subtitle">elige el día y la hora</p>
+            
+            <div class="input-group">
+                <label for="date-input">día</label>
+                <input type="date" id="date-input" class="input-field" onchange="validarPaso3()">
+            </div>
+            
+            <div class="input-group">
+                <label for="time-input">hora</label>
+                <input type="time" id="time-input" class="input-field" value="19:00" onchange="validarPaso3()">
+            </div>
+            
+            <button class="btn" id="btn-next-3" onclick="nextStep(4)" disabled>siguiente ➔</button>
+        </div>
+
+        <!-- PANTALLA 4 (REJILLA CON EMOJIS SEGUROS) -->
+        <div class="step-screen" id="step-4">
+            <img class="pet-sticker cat-top-right" src="https://media.tenor.com/Xz6_RAsO9VMAAAAi/cat-cute.gif" alt="Snug cat">
+            <img class="pet-sticker cat-bottom-left" src="https://media.tenor.com/7gK64V0gI00AAAAi/peach-goma.gif" alt="Curious cat">
+            
+            <div class="badge">PASO 3</div>
+            <h1>¿Qué se te antoja?</h1>
+            <p class="subtitle">toca lo que más te guste</p>
+            
+            <div class="food-grid">
+                <div class="food-item" onclick="selectFood(this, 'Pizza 🍕')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍕</span>
+                    <span>pizza</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Sushi 🍣')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍣</span>
+                    <span>sushi</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Tacos 🌮')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🌮</span>
+                    <span>tacos</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Burger 🍔')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍔</span>
+                    <span>burger</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Pasta 🍝')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍝</span>
+                    <span>pasta</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Ramen 🍜')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍜</span>
+                    <span>ramen</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Postre 🍰')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🍰</span>
+                    <span>postre</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Café ☕')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">☕</span>
+                    <span>café</span>
+                </div>
+                <div class="food-item" onclick="selectFood(this, 'Brunch 🥞')">
+                    <span style="font-size: 32px; margin-bottom: 5px;">🥞</span>
+                    <span>brunch</span>
+                </div>
+            </div>
+            
+            <button class="btn" id="btn-next-4" onclick="finalizarTodo()" disabled>listo ➔</button>
+        </div>
+
+        <!-- PANTALLA 5 -->
+        <div class="step-screen" id="step-5">
+            <img class="pet-sticker dog-top-left" src="https://media.tenor.com/y4W6_T0oK-oAAAAi/dancing-dog.gif" alt="Cool dog">
+            <img class="pet-sticker dog-bottom-right" src="https://media.tenor.com/yVqXG90_R9cAAAAi/smiling-dog.gif" alt="Spunky dog">
+            
+            <div class="badge">CONFIRMADO</div>
+            <h1>¡Nos vemos! 🎉</h1>
+            <div class="time-display" id="final-time">7:00 pm</div>
+            
+            <div class="car-animation-box">
+                <div class="sun"></div>
+                <div class="car">🚗💨</div>
+                <div class="road">
+                    <div class="road-lines"></div>
+                </div>
+            </div>
+            
+            <p style="font-size: 11px; margin: 5px 0;">Paso por ti en mi coche 🚗✨</p>
+            
+            <div class="details-summary" id="summary-container">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let eleccionCita = {
+            fecha: '',
+            hora: '',
+            comidas: []
+        };
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+        }
+
+        function escaparBotonNo() {
+            const btnNo = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        function validarPaso3() {
+            const dateVal = document.getElementById('date-input').value;
+            const timeVal = document.getElementById('time-input').value;
+            const btnNext = document.getElementById('btn-next-3');
+
+            if (dateVal && timeVal) {
+                btnNext.removeAttribute('disabled');
+                eleccionCita.fecha = dateVal;
+                eleccionCita.hora = timeVal;
+            } else {
+                btnNext.setAttribute('disabled', 'true');
+            }
+        }
+
+        function selectFood(element, foodName) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                eleccionCita.comidas.push(foodName);
+            } else {
+                eleccionCita.comidas = eleccionCita.comidas.filter(food => food !== foodName);
+            }
+
+            const btnNext4 = document.getElementById('btn-next-4');
+            if (eleccionCita.comidas.length > 0) {
+                btnNext4.removeAttribute('disabled');
+            } else {
+                btnNext4.setAttribute('disabled', 'true');
+            }
+        }
+
+        function format12h(timeString) {
+            let [hours, minutes] = timeString.split(':');
+            hours = parseInt(hours);
+            const ampm = hours >= 12 ? 'pm' : 'am';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            return `${hours}:${minutes} ${ampm}`;
+        }
+
+        function getFriendlyDate(dateString) {
+            const opciones = { weekday: 'long', day: 'numeric', month: 'long' };
+            const fecha = new Date(dateString + 'T00:00:00');
+            return fecha.toLocaleDateString('es-ES', opciones);
+        }
+
+        function finalizarTodo() {
+            document.getElementById('final-time').textContent = format12h(eleccionCita.hora);
+            
+            const summaryContainer = document.getElementById('summary-container');
+            summaryContainer.innerHTML = ''; 
+
+            const dateTag = document.createElement('div');
+            dateTag.className = 'summary-tag';
+            dateTag.innerHTML = `📅 ${getFriendlyDate(eleccionCita.fecha)}`;
+            summaryContainer.appendChild(dateTag);
+
+            eleccionCita.comidas.forEach(comida => {
+                const foodTag = document.createElement('div');
+                foodTag.className = 'summary-tag';
+                foodTag.innerHTML = `${comida}`;
+                summaryContainer.appendChild(foodTag);
+            });
+
+            nextStep(5);
+        }
+    </script>
+</body>
+</html>
