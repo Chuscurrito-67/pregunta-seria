@@ -164,41 +164,40 @@
             box-shadow: 2px 2px 0px var(--border-color);
             transform: translate(2px, 2px);
         }
+        /* --- NUEVO CONTENEDOR DE BOTONES (Alineación perfecta por defecto) --- */
+        .buttons-p1-container {
+            position: relative;
+            height: 120px;
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between; /* Coloca uno a la izquierda y otro a la derecha */
+            align-items: center;            /* Los centra perfectamente a la misma altura vertical */
+            padding: 0 15px;                /* Margen interno para que no peguen al borde crema */
+        }
 
         #btn-no {
             background-color: #fff;
             color: #000;
-            /* Forzamos tamaño idéntico */
             width: 110px !important;
             height: 48px !important;
             flex-shrink: 0 !important;
-            /* Alineación y posición */
-            position: absolute;
-            bottom: 30px;
-            left: 15px;
-            z-index: 5;
-            /* Centrado interno de texto */
             display: flex;
             justify-content: center;
             align-items: center;
+            transition: none !important; /* Desactiva transiciones para que el salto sea instantáneo */
+            /* Ya no necesita posición absoluta inicial */
         }
 
        #btn-si-p1 {
-            /* Forzamos tamaño idéntico */
             width: 110px !important;
             height: 48px !important;
             flex-shrink: 0 !important;
-            /* Alineación y posición idéntica al "No" pero a la derecha */
-            position: absolute;
-            bottom: 30px;
-            right: 15px;
-            z-index: 4;
-            /* Centrado interno de texto */
             display: flex;
             justify-content: center;
             align-items: center;
+            /* Ya no necesita posición absoluta inicial */
         }
-
         /* --- FORMULARIOS --- */
         .input-group {
             width: 100%;
@@ -368,9 +367,10 @@
             <h1>¿Irías a una cita conmigo?</h1>
             <p class="subtitle">Sí o no</p>
             
-            <div style="height: 120px; width: 100%;">
+            <!-- CONTENEDOR DE JUEGO PARA EL BOTÓN "NO" -->
+            <div class="buttons-p1-container" id="area-juego">
                 <button class="btn" id="btn-si-p1" onclick="nextStep(2)">Sí</button>
-                <button class="btn" id="btn-no" onmouseover="escaparBotonNo()">No</button>
+                <button class="btn" id="btn-no" onmouseover="escaparBotonNo()" ontouchstart="escaparBotonNo()">No</button>
             </div>
             
             <div class="footer-text">Hola Isis xd</div>
@@ -501,10 +501,22 @@
 
         function escaparBotonNo() {
             const btnNo = document.getElementById('btn-no');
-            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40);
-            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40);
+            const area = document.getElementById('area-juego');
             
-            btnNo.style.position = 'fixed';
+            // Medimos el área crema de juego
+            const areaWidth = area.clientWidth;
+            const areaHeight = area.clientHeight;
+            
+            // Medimos el botón No
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+            
+            // Calculamos una posición aleatoria libre de conflictos
+            const x = Math.random() * (areaWidth - btnWidth);
+            const y = Math.random() * (areaHeight - btnHeight);
+            
+            // Rompemos el flujo normal y lo movemos de forma absoluta
+            btnNo.style.position = 'absolute';
             btnNo.style.left = `${x}px`;
             btnNo.style.top = `${y}px`;
         }
