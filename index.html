@@ -168,17 +168,35 @@
         #btn-no {
             background-color: #fff;
             color: #000;
-            width: auto;
+            /* Forzamos tamaño idéntico */
+            width: 110px !important;
+            height: 48px !important;
+            flex-shrink: 0 !important;
+            /* Alineación y posición */
             position: absolute;
-            bottom: 60px;
-            left: 50px;
+            bottom: 30px;
+            left: 15px;
+            z-index: 5;
+            /* Centrado interno de texto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        #btn-si-p1 {
-            width: auto;
+       #btn-si-p1 {
+            /* Forzamos tamaño idéntico */
+            width: 110px !important;
+            height: 48px !important;
+            flex-shrink: 0 !important;
+            /* Alineación y posición idéntica al "No" pero a la derecha */
             position: absolute;
-            bottom: 60px;
-            right: 50px;
+            bottom: 30px;
+            right: 15px;
+            z-index: 4;
+            /* Centrado interno de texto */
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         /* --- FORMULARIOS --- */
